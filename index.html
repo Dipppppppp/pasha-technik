@@ -124,12 +124,15 @@
         font-weight: normal;
       }
       nav {
-        gap: 6px;
+        --step: clamp(24px, 2.6vw, 34px);
+        gap: var(--step);
         overflow-x: auto;
         scrollbar-width: none;
         padding-bottom: 22px;
       }
       nav button {
+        position: relative;
+        overflow: visible;
         font-weight: bold;
         flex: 1;
         min-width: 76px;
@@ -138,6 +141,37 @@
         padding: 13px 10px;
         color: #cfc6d1;
         background: #241f27;
+      }
+      nav button + button::before,
+      nav button + button::after {
+        content: "";
+        position: absolute;
+        pointer-events: none;
+        top: 50%;
+        left: calc(var(--step) / -2);
+        color: #b6a0b0;
+        transition: color .22s;
+      }
+      nav button + button::before {
+        width: 3px;
+        height: 3px;
+        border-radius: 50%;
+        background: currentColor;
+        box-shadow: 5px 0 currentColor;
+        transform: translate(-8px,-50%);
+      }
+      nav button + button::after {
+        width: 5px;
+        height: 5px;
+        border: solid currentColor;
+        border-width: 1.5px 1.5px 0 0;
+        transform: translate(1px,-50%) rotate(45deg);
+      }
+      nav button.reached::before,
+      nav button.reached::after,
+      nav button[aria-pressed='true'] + button::before,
+      nav button[aria-pressed='true'] + button::after {
+        color: var(--pink);
       }
       nav button[aria-pressed='true'],
       nav button[aria-pressed='true']:hover {
@@ -633,6 +667,7 @@ function show(i) {
         history.replaceState(null, '', '#' + year + '-' + num);
         Array.from(nav.children).forEach((b, j) => {
           b.disabled=j>unlocked+1;
+          b.classList.toggle('reached', j <= unlocked);
           b.title=b.disabled?'Сначала открой '+years[unlocked+1]:'';
           let selected = years[j] == year;
           b.setAttribute('aria-pressed', selected);

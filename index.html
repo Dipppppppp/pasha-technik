@@ -406,7 +406,10 @@
 @media(max-width:850px){#caption{flex-wrap:wrap}}
 #stage.game{width:100%;min-height:345px}
 #stage.voice{aspect-ratio:auto;min-height:174px;display:grid;place-items:center;background:linear-gradient(120deg,#412135,#231929)}
-.voicebox{display:flex;align-items:center;width:88%;gap:16px}
+.voicebox{display:grid;grid-template-columns:54px minmax(0,1fr);align-items:center;width:88%;gap:6px 16px}
+.voice-volume{grid-column:2;display:flex;align-items:center;gap:9px;color:#ffd9e7;font-size:13px;font-variant-numeric:tabular-nums}
+.voice-volume input{width:min(155px,60%);margin:0;height:32px;accent-color:#ffa3c5;cursor:pointer;touch-action:none}
+.voice-volume output{min-width:4ch}
 #listen{width:54px;height:54px;border-radius:50%;background:#ffa3c5;color:#2f1124;display:grid;place-items:center;padding:0;flex:none}
 #listen:before{content:'';border:10px solid transparent;border-left:16px solid;margin-left:14px}
 #listen.playing:before{border:solid;border-width:0 5px;width:6px;height:19px;margin:0;box-sizing:content-box}
@@ -625,8 +628,19 @@ return '<img alt="" referrerpolicy="no-referrer" data-key="'+key+'" onerror="ret
  if(e.origin===location.origin && e.source===stage.querySelector('iframe#escape')?.contentWindow && e.data==='escape2022')show(index+1);
 });
 function voice(){
- stage.innerHTML='<div class="voicebox"><audio src="./voice.m4a" preload="metadata"></audio><button id="listen" aria-label="Слушать"></button><div class="track"><div class="wave"><i style="height:76%"></i><i style="height:73%"></i><i style="height:38%"></i><i style="height:92%"></i><i style="height:51%"></i><i style="height:71%"></i><i style="height:52%"></i><i style="height:63%"></i><i style="height:89%"></i><i style="height:86%"></i><i style="height:10%"></i><i style="height:100%"></i><i style="height:74%"></i><i style="height:91%"></i><i style="height:61%"></i><i style="height:57%"></i><i style="height:81%"></i><i style="height:90%"></i><i style="height:66%"></i><i style="height:79%"></i><i style="height:33%"></i><i style="height:65%"></i><i style="height:90%"></i><i style="height:82%"></i><i style="height:52%"></i><i style="height:84%"></i><i style="height:43%"></i><i style="height:85%"></i><i style="height:67%"></i><i style="height:83%"></i><i style="height:49%"></i><i style="height:78%"></i><i style="height:32%"></i><i style="height:69%"></i><i style="height:81%"></i><i style="height:87%"></i><i style="height:66%"></i><i style="height:45%"></i><i style="height:92%"></i><i style="height:80%"></i><i style="height:37%"></i><i style="height:82%"></i><i style="height:85%"></i><i style="height:70%"></i><i style="height:72%"></i><i style="height:65%"></i><i style="height:80%"></i><i style="height:85%"></i><i style="height:62%"></i><i style="height:79%"></i><i style="height:88%"></i><i style="height:67%"></i><i style="height:32%"></i><i style="height:80%"></i><i style="height:89%"></i><i style="height:48%"></i><i style="height:73%"></i><i style="height:40%"></i><i style="height:71%"></i><i style="height:47%"></i><i style="height:86%"></i><i style="height:29%"></i><i style="height:32%"></i><i style="height:20%"></i><i style="height:17%"></i><i style="height:26%"></i></div><input aria-label="Перемотка" type="range" min="0" max="40.37" value="0" step="0.01"><output>0:00 / 0:40</output></div></div>';
- const a=stage.querySelector('audio'),btn=$('#listen'),r=stage.querySelector('input'),out=stage.querySelector('output'),bars=stage.querySelectorAll('i');
+ stage.innerHTML='<div class="voicebox"><audio src="./voice.m4a" preload="metadata"></audio><button id="listen" aria-label="Слушать"></button><div class="track"><div class="wave"><i style="height:76%"></i><i style="height:73%"></i><i style="height:38%"></i><i style="height:92%"></i><i style="height:51%"></i><i style="height:71%"></i><i style="height:52%"></i><i style="height:63%"></i><i style="height:89%"></i><i style="height:86%"></i><i style="height:10%"></i><i style="height:100%"></i><i style="height:74%"></i><i style="height:91%"></i><i style="height:61%"></i><i style="height:57%"></i><i style="height:81%"></i><i style="height:90%"></i><i style="height:66%"></i><i style="height:79%"></i><i style="height:33%"></i><i style="height:65%"></i><i style="height:90%"></i><i style="height:82%"></i><i style="height:52%"></i><i style="height:84%"></i><i style="height:43%"></i><i style="height:85%"></i><i style="height:67%"></i><i style="height:83%"></i><i style="height:49%"></i><i style="height:78%"></i><i style="height:32%"></i><i style="height:69%"></i><i style="height:81%"></i><i style="height:87%"></i><i style="height:66%"></i><i style="height:45%"></i><i style="height:92%"></i><i style="height:80%"></i><i style="height:37%"></i><i style="height:82%"></i><i style="height:85%"></i><i style="height:70%"></i><i style="height:72%"></i><i style="height:65%"></i><i style="height:80%"></i><i style="height:85%"></i><i style="height:62%"></i><i style="height:79%"></i><i style="height:88%"></i><i style="height:67%"></i><i style="height:32%"></i><i style="height:80%"></i><i style="height:89%"></i><i style="height:48%"></i><i style="height:73%"></i><i style="height:40%"></i><i style="height:71%"></i><i style="height:47%"></i><i style="height:86%"></i><i style="height:29%"></i><i style="height:32%"></i><i style="height:20%"></i><i style="height:17%"></i><i style="height:26%"></i></div><input aria-label="Перемотка" type="range" min="0" max="40.37" value="0" step="0.01"><output>0:00 / 0:40</output></div><div class="voice-volume"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3zM16 9q3 3 0 6M19 6q6 6 0 12"/></svg><input id="voice-volume" aria-label="Громкость голосового сообщения" type="range" min="0" max="100" value="50"><output for="voice-volume">50%</output></div></div>';
+ const a=stage.querySelector('audio'),btn=$('#listen'),r=stage.querySelector('.track input'),out=stage.querySelector('.track output'),bars=stage.querySelectorAll('i');
+ const volume=$('#voice-volume'), percent=$('.voice-volume output');
+ let gain;
+ function setVolume(){
+  const level=volume.valueAsNumber/100;
+  if(gain) gain.gain.value=level;
+  else a.volume=level;
+  percent.textContent=volume.value+'%';
+  volume.setAttribute('aria-valuetext',percent.textContent);
+ }
+ volume.oninput=setVolume;
+ setVolume();
  function sync(){
   const t=a.currentTime;
   r.value=t;
@@ -638,7 +652,20 @@ function voice(){
  a.onloadedmetadata=()=>{r.max=a.duration;sync()};
  a.ontimeupdate=a.onplay=a.onpause=a.onended=sync;
  r.oninput=()=>{a.currentTime=+r.value;sync()};
- btn.onclick=()=>a.paused?a.play().catch(()=>out.textContent='Не удалось включить. Попробуй ещё раз'):a.pause();
+ btn.onclick=()=>{
+  if(!a.paused){a.pause();return}
+  // Some mobile browsers ignore the media element volume setting.
+  const Context=window.AudioContext||window.webkitAudioContext;
+  if(!gain && Context && a.volume!==volume.valueAsNumber/100){
+   const ctx=new Context();
+   gain=ctx.createGain();
+   ctx.createMediaElementSource(a).connect(gain).connect(ctx.destination);
+   setVolume();
+   a.addEventListener('releasevoice',()=>ctx.close(),{once:true});
+  }
+  if(gain) gain.context.resume();
+  a.play().catch(()=>out.textContent='Не удалось включить. Попробуй ещё раз');
+ };
 }
 function show(i) {
         if (i < 0 || i >= data.length) return;
@@ -649,6 +676,7 @@ function show(i) {
           try{localStorage.setItem(progressKey,years[target])}catch{}
         }
         stage.querySelector('audio,video')?.pause();
+        stage.querySelector('.voicebox audio')?.dispatchEvent(new Event('releasevoice'));
         let direction = i >= index ? 1 : -1;
         index = i;
         let [year, id, title, label, note = '', start = 0, end = 0, alt] =

@@ -1,0 +1,37 @@
+name: Import archive media
+on:
+  push:
+    paths: ['.github/workflows/import.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Copy and verify original images and recordings
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p covers resources
+          fetch() {
+            curl --fail --silent --show-error --location --retry 3 --max-time 120 "https://app-37a2js.v2.appdeploy.ai/$1" -o "$1"
+            file "$1"
+          }
+          for key in pzLbzw0q_Mw FB-winIaJUg pEd9mpTskLY F1OwNr7-I9Q CfENdBj54uE 9Pa89HKN0GY _a8XOOeOIfY 6OkfmYVcisI 7TnTyMNSbb0 it08h7wIns0 KcVvYqJacss OrBtOHIt6vA m13 m11 avatar; do
+            fetch "covers/$key.jpg"
+            test "$(file -b --mime-type "covers/$key.jpg")" = image/jpeg
+          done
+          for year in 2017 2019; do
+            fetch "resources/$year.mp4"
+            test "$(file -b --mime-type "resources/$year.mp4")" = video/mp4
+          done
+          test "$(stat -c%s resources/2017.mp4)" = 33311011
+          test "$(stat -c%s resources/2019.mp4)" = 59260416
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add covers/*.jpg resources/*.mp4
+          git diff --cached --quiet || git commit -m "Перенести обложки и записи за 2017 и 2019 годы"
+          git push origin HEAD:main

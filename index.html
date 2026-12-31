@@ -1,0 +1,714 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Слово предоставляется президенту наших сердец · Новогодние поздравления Паши Техника</title>
+    <style>
+      header img {
+        height: 50px;
+        object-fit: cover;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        color: #fffbfa;
+        background:
+          radial-gradient(ellipse at 75% -35%, #482139, transparent 58%),
+          #100e13;
+        min-height: 100vh;
+        font:
+          16px Arial,
+          sans-serif;
+        --pink: #ff83b7;
+        --dim: #bfb5c3;
+        --line: #393339;
+      }
+      button,
+      a {
+        color: inherit;
+        font: inherit;
+        cursor: pointer;
+      }
+      button {
+        background: none;
+        border: 0;
+        padding: 0;
+        transition: 0.22s;
+      }
+      button:focus-visible,
+      a:focus-visible {
+        outline: 3px solid white;
+        outline-offset: -3px;
+      }
+      button:hover:not(:disabled) {
+        color: var(--pink);
+      }
+      button:disabled {
+        opacity: 0.28;
+        cursor: default;
+      }
+      main {
+        width: min(1190px, 92%);
+        margin: auto;
+        position: relative;
+        padding: 32px 0;
+      }
+      header,
+      .flex,
+      nav,
+      footer,
+      .controls {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      header {
+        justify-content: space-between;
+      }
+      header img {
+        width: 50px;
+        border-radius: 50%;
+        border: 2px solid var(--pink);
+      }
+      header b {
+        font-size: 20px;
+        letter-spacing: -0.7px;
+      }
+      small,
+      .sub,
+      footer {
+        font-size: 14px;
+        color: var(--dim);
+      }
+      header small {
+        display: block;
+        margin-top: 3px;
+      }
+      #snow {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        overflow: hidden;
+      }
+      #snow i {
+        position: absolute;
+        background: white;
+        border-radius: 100%;
+        animation: fall linear infinite;
+        opacity: 0.38;
+      }
+      @keyframes fall {
+        from {
+          transform: translate(0, -10vh);
+        }
+        to {
+          transform: translate(70px, 110vh);
+        }
+      }
+      h1 {
+        font-size: clamp(22px, 7.3vw, 72px);
+        letter-spacing: -0.073em;
+        margin: 40px 0 28px;
+        line-height: 1;
+        font-weight: 900;
+      }
+      h1 em {
+        display: block;
+        line-height: 1.12;
+        color: var(--pink);
+        font-family: Georgia, serif;
+        letter-spacing: -0.07em;
+        font-weight: normal;
+      }
+      nav {
+        gap: 6px;
+        overflow-x: auto;
+        scrollbar-width: none;
+        padding-bottom: 22px;
+      }
+      nav button {
+        font-weight: bold;
+        flex: 1;
+        min-width: 76px;
+        font-size: 18px;
+        border-radius: 40px;
+        padding: 13px 10px;
+        color: #cfc6d1;
+        background: #241f27;
+      }
+      nav button[aria-pressed='true'],
+      nav button[aria-pressed='true']:hover {
+        background: var(--pink);
+        color: #1b1118;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: minmax(0, 2.1fr) minmax(320px, 1fr);
+        gap: 30px;
+      }
+      #stage {
+        aspect-ratio: 16/9;
+        background: #050505;
+        position: relative;
+        overflow: hidden;
+        border-radius: 20px;
+        isolation: isolate;
+      }
+      iframe,
+      .poster,
+      .poster img {
+        position: absolute;
+        inset: 0;
+        height: 100%;
+        width: 100%;
+        border: 0;
+        object-fit: cover;
+      }
+      .poster img {
+        filter: brightness(0.8);
+        transition: 0.5s;
+      }
+      .poster:hover img {
+        transform: scale(1.035);
+      }
+      .play {
+        display: grid;
+        place-items: center;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: clamp(52px, 6vw, 82px);
+        aspect-ratio: 1;
+        border-radius: 50%;
+        background: var(--pink);
+        box-shadow: 0 6px 40px #0005;
+      }
+      .play:after {
+        content: '';
+        border: solid transparent;
+        border-width: 13px 0 13px 21px;
+        border-left-color: #1c1219;
+        margin-left: 5px;
+      }
+      .stamp {
+        position: absolute;
+        left: 18px;
+        top: 18px;
+        padding: 6px 10px;
+        background: #120d16d9;
+        color: white;
+        font: bold 14px monospace;
+        border-radius: 7px;
+      }
+      aside {
+        border-top: 1px solid var(--line);
+        min-width: 0;
+      }
+      h2 {
+        font-size: 26px;
+        letter-spacing: -1px;
+        margin: 18px 0 14px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      h2 small {
+        font-weight: 400;
+        letter-spacing: 0;
+      }
+      .item {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        padding: 12px;
+        width: 100%;
+        text-align: left;
+        border-radius: 14px;
+        margin: 4px 0;
+        line-height: 1.26;
+        font-weight: bold;
+      }
+      .item[aria-pressed='true'] {
+        background: #392434;
+        color: var(--pink);
+      }
+      .item img {
+        width: 29%;
+        aspect-ratio: 1.65;
+        object-fit: cover;
+        border-radius: 8px;
+      }
+      .item small {
+        font-weight: 400;
+        display: block;
+        font-size: 13px;
+        margin-top: 6px;
+      }
+      #caption {
+        display: flex;
+        align-items: start;
+        gap: 12px;
+        justify-content: space-between;
+        padding: 18px 0 10px;
+      }
+      h3 {
+        font-size: 23px;
+        margin: 0 0 7px;
+        letter-spacing: -0.65px;
+      }
+      .sub {
+        line-height: 1.45;
+      }
+      a {
+        display: inline-block;
+        font-size: 14px;
+        text-decoration: underline;
+        text-underline-offset: 4px;
+        white-space: nowrap;
+        margin: 5px 0 6px 12px;
+      }
+      a:hover {
+        color: var(--pink);
+      }
+      .links {
+        text-align: right;
+      }
+      .controls {
+        margin-top: 16px;
+        justify-content: space-between;
+        gap: 9px;
+      }
+      .controls button {
+        padding: 12px 19px;
+        border-radius: 26px;
+        background: #2c262f;
+        font-weight: bold;
+      }
+      .controls #next {
+        background: #fff6fa;
+        color: #19121a;
+      }
+      .controls #next:hover {
+        background: var(--pink);
+      }
+      #count {
+        font: 15px monospace;
+        color: var(--dim);
+      }
+      footer {
+        margin-top: 35px;
+        border-top: 1px solid var(--line);
+        padding-top: 18px;
+        justify-content: space-between;
+      }
+      @media (max-width: 850px) {
+        .grid {
+          grid-template-columns: 1fr;
+          gap: 22px;
+        }
+        main {
+          padding-top: 18px;
+        }
+        h1 {
+          margin: 28px 0 20px;
+        }
+        nav {
+          padding-bottom: 14px;
+        }
+        nav button {
+          font-size: 16px;
+          min-width: 67px;
+          padding: 11px 6px;
+        }
+        .item img {
+          max-width: 110px;
+        }
+        .controls {
+          margin-top: 7px;
+        }
+        footer {
+          font-size: 12px;
+        }
+        #caption {
+          padding-top: 13px;
+        }
+        h3 {
+          font-size: 20px;
+        }
+        header b {
+          font-size: 17px;
+        }
+        header img {
+          width: 42px;
+        }
+        #stage {
+          border-radius: 14px;
+        }
+        .item {
+          padding: 9px;
+        }
+        .meme {
+          font-size: 4vw;
+        }
+        .controls button {
+          font-size: 14px;
+          padding: 12px 15px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          animation-play-state: paused !important;
+          transition: none !important;
+        }
+      }
+      #backup {
+        font-size: 14px;
+        color: var(--pink);
+        padding: 6px;
+        flex-shrink: 0;
+      }
+      #stage {
+        min-height: 200px;
+      }
+      #hint {
+        padding: 15px;
+        background: #392434;
+        border-radius: 12px;
+        margin: 12px 0;
+        line-height: 1.45;
+      }
+    
+.item img{flex:none;background:#452333}
+#stage video,.meme{position:absolute;inset:0;width:100%;height:100%;background:#09070a}
+.meme img{display:block;width:100%;height:100%;object-fit:contain}
+.item.mini img{object-fit:contain;background:#151118}
+@media(max-width:850px){#caption{flex-wrap:wrap}}
+</style>
+  </head>
+  <body>
+    <div id="snow" aria-hidden="true"></div>
+    <main>
+      <header>
+        <div class="flex">
+          <img id="avatar" alt="">
+          <div><b>Паша Техник</b><small>Новогодний видеоархив</small></div>
+        </div>
+      </header>
+      <h1>Слово предоставляется <em>президенту наших сердец</em></h1>
+      <nav aria-label="Выбрать год"></nav>
+      <div class="grid">
+        <section>
+          <div id="stage"></div>
+          <div id="caption" aria-live="polite"></div>
+          <div class="controls">
+            <button id="prev">Назад</button><span id="count"></span
+            ><button id="next">Дальше</button>
+          </div>
+        </section>
+        <aside>
+          <h2></h2>
+          <div id="list"></div>
+        </aside>
+      </div>
+      <footer><span>2017 – 2025 · 18+</span></footer>
+    </main>
+    <script>
+      const data = [
+        [2017, 'clip17', 'Пожелания на Новый год', 'Rap Periscope · 0:52'],
+        [2018, 'FB-winIaJUg', 'Новый президент', 'Обращение · 1:55'],
+        [2018, 'pEd9mpTskLY', 'Техник в роли Деда Мороза', 'Вписка · 1:10'],
+        [
+          2018,
+          'F1OwNr7-I9Q',
+          'Поздравление для «Чикибариков»',
+          'Чикибарики · 0:44',
+        ],
+        [
+          2018,
+          'CfENdBj54uE',
+          'Новый президент. Полный выпуск',
+          'Есть три стула · с 14:13',
+          'Оригинал первого ролика в выпуске шоу.',
+          853,
+          967,
+        ],
+        [
+          2019,
+          'clip19',
+          'Поздравление подписчиков',
+          'Архивная запись · 1:25',
+          '',
+        ],
+        [
+          2019,
+          '9Pa89HKN0GY',
+          'Всем счастья и здоровья',
+          'Есть три стула · с 15:14',
+          '',
+          914,
+          936,
+        ],
+        [
+          2019,
+          '9Pa89HKN0GY',
+          'Итоги года',
+          'Есть три стула · с 20:45',
+          '',
+          1245,
+        ],
+        [
+          2019,
+          '_a8XOOeOIfY',
+          'Желаю вам жить красиво',
+          'В первый раз · с 17:35',
+          '',
+          1055,
+        ],
+        [
+          2020,
+          '6OkfmYVcisI',
+          'Новогодний эфир',
+          'Rap Periscope Extra · 15:13',
+          '',
+          270,
+        ],
+        [
+          2021, '', 'А ты чё тут забыл? Тут нехуй смотреть, пиздуй отсюда.', '', '', 0, 0, '', [2021,13]
+        ],
+        [
+          2022,
+          '7TnTyMNSbb0',
+          'Год тигра',
+          'Версия обращения · 1:57',
+          'Переделка речи 2018 года. Кто её озвучил, неизвестно.',
+        ],
+        [
+          2022,
+          'it08h7wIns0',
+          'Для хейтеров',
+          'Shorts · 0:17',
+          'Год съёмки не подтверждён.',
+        ],
+        [2023, '', 'Бля, опять ты? Ну ты заебал уже, нахуй, старина.', '', '', 0, 0, '', [2023,11]],
+        [
+          2024,
+          'KcVvYqJacss',
+          'Паша Техник и Раскол',
+          'Год дракона · 4:25',
+          '',
+          0,
+          0,
+          '',
+        ],
+        [
+          2025,
+          'OrBtOHIt6vA',
+          'Последнее большое обращение',
+          'VSRAP · 10:19',
+          '',
+          0,
+          0,
+          '',
+        ],
+        [
+          2025,
+          'pzLbzw0q_Mw',
+          'Двадцать седьмого числа',
+          'Большое шоу · с 2:45:28',
+          '',
+          9928,
+          9955,
+        ],
+      ];
+      window.archiveArt = {"pzLbzw0q_Mw":"./covers/pzLbzw0q_Mw.jpg","FB-winIaJUg":"./covers/FB-winIaJUg.jpg","pEd9mpTskLY":"./covers/pEd9mpTskLY.jpg","F1OwNr7-I9Q":"./covers/F1OwNr7-I9Q.jpg","CfENdBj54uE":"./covers/CfENdBj54uE.jpg","9Pa89HKN0GY":"./covers/9Pa89HKN0GY.jpg","_a8XOOeOIfY":"./covers/_a8XOOeOIfY.jpg","6OkfmYVcisI":"./covers/6OkfmYVcisI.jpg","7TnTyMNSbb0":"./covers/7TnTyMNSbb0.jpg","it08h7wIns0":"./covers/it08h7wIns0.jpg","KcVvYqJacss":"./covers/KcVvYqJacss.jpg","OrBtOHIt6vA":"./covers/OrBtOHIt6vA.jpg","m13":"./covers/m13.jpg","m11":"./covers/m11.jpg","avatar":"./covers/avatar.jpg"};
+const art=window.archiveArt||{},urls={"pzLbzw0q_Mw":"https://i.ytimg.com/vi/pzLbzw0q_Mw/hqdefault.jpg","FB-winIaJUg":"https://i.ytimg.com/vi/FB-winIaJUg/hqdefault.jpg","pEd9mpTskLY":"https://i.ytimg.com/vi/pEd9mpTskLY/hqdefault.jpg","F1OwNr7-I9Q":"https://i.ytimg.com/vi/F1OwNr7-I9Q/hqdefault.jpg","CfENdBj54uE":"https://i.ytimg.com/vi/CfENdBj54uE/hqdefault.jpg","9Pa89HKN0GY":"https://i.ytimg.com/vi/9Pa89HKN0GY/hqdefault.jpg","_a8XOOeOIfY":"https://i.ytimg.com/vi/_a8XOOeOIfY/hqdefault.jpg","6OkfmYVcisI":"https://i.ytimg.com/vi/6OkfmYVcisI/hqdefault.jpg","7TnTyMNSbb0":"https://i.ytimg.com/vi/7TnTyMNSbb0/hqdefault.jpg","it08h7wIns0":"https://i.ytimg.com/vi/it08h7wIns0/hqdefault.jpg","KcVvYqJacss":"https://i.ytimg.com/vi/KcVvYqJacss/hqdefault.jpg","OrBtOHIt6vA":"https://i.ytimg.com/vi/OrBtOHIt6vA/hqdefault.jpg","m13":"https://i1.sndcdn.com/artworks-000084381515-sm2unh-t500x500.jpg","m11":"https://i.pinimg.com/736x/ec/b0/2b/ecb02b497a261974502fe5aff31b4e4b.jpg","avatar":"https://cdn-image.zvuk.com/pic?hash=12c34a82-3a43-4fe2-b1bd-82f7cc336616&id=23059638&size=large&type=artist"};
+const backupIDs={'FB-winIaJUg':['bSDAHg3L99Q',0],pEd9mpTskLY:['ZaXcy3PlBZk',27],_a8XOOeOIfY:['bPQGPOmm1do',0],OrBtOHIt6vA:['XB9dBIN0fDQ',0]};
+
+const clips={clip17:['./resources/2017.mp4',49],clip19:['./resources/2019.mp4',3.3]};
+const stills={};
+function still(key){
+ if(stills[key])return;
+ const [path,time]=clips[key],v=document.createElement('video');
+ v.muted=true;v.playsInline=true;v.preload='metadata';
+ v.onloadedmetadata=()=>{v.currentTime=time};
+ v.onseeked=()=>{
+ const c=document.createElement('canvas');c.width=960;c.height=540;
+ c.getContext('2d').drawImage(v,0,0,960,540);
+ c.toBlob(blob=>{if(!blob)return;const url=URL.createObjectURL(blob);stills[key]=url;
+ document.querySelectorAll('img[data-key="'+key+'"]').forEach(img=>img.src=url);
+ },'image/jpeg',.9);
+ v.removeAttribute('src');v.load()
+ };
+ stills[key]=null;v.src=path
+}
+      const $ = s => document.querySelector(s),
+        stage = $('#stage'),
+        nav = $('nav'),
+        list = $('#list'),
+        reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let index = 0;
+      $('#snow').innerHTML = Array.from({ length: 65 }, () => {
+              let n = 1 + Math.random() * 3;
+              return (
+                '<i style="left:' +
+                Math.random() * 100 +
+                '%;width:' +
+                n +
+                'px;height:' +
+                n +
+                'px;animation-duration:' +
+                (9 + Math.random() * 20) +
+                's;animation-delay:-' +
+                Math.random() * 30 +
+                's"></i>'
+              );
+            }).join('');
+      const years = [...new Set(data.map(x => x[0]))];
+      years.forEach(y => {
+        let b = document.createElement('button');
+        b.textContent = y;
+        b.onclick = () => show(data.findIndex(x => x[0] == y));
+        nav.append(b);
+      });
+
+function source(key){
+ if(clips[key] && !(key in stills))still(key);
+ const sources=[stills[key],art[key],urls[key],urls[key]?.replace('i.ytimg.com','img.youtube.com'),art.avatar,urls.avatar];
+ return [...new Set(sources.filter(Boolean))];
+}
+function retry(img){
+ const options=source(img.dataset.key);
+ let n=Number(img.dataset.n||0)+1;
+ img.dataset.n=n;
+ if(options[n]) img.src=options[n];
+ else {img.onerror=null;img.removeAttribute('src');img.alt='❄';img.style.background='linear-gradient(130deg,#502b54,#c65580)'}
+}
+const avatar=$('#avatar');avatar.dataset.key='avatar';avatar.onerror=()=>retry(avatar);avatar.src=source('avatar')[0];
+function pic(key){
+return '<img alt="" referrerpolicy="no-referrer" data-key="'+key+'" onerror="retry(this)" src="'+source(key)[0]+'">';
+}
+      function show(i) {
+        if (i < 0 || i >= data.length) return;
+        let direction = i >= index ? 1 : -1;
+        index = i;
+        let [year, id, title, label, note = '', start = 0, end = 0, alt] =
+          data[i];
+        let group = data.filter(x => x[0] == year),
+          num = group.indexOf(data[i]) + 1;
+        history.replaceState(null, '', '#' + year + '-' + num);
+        Array.from(nav.children).forEach((b, j) => {
+          let selected = years[j] == year;
+          b.setAttribute('aria-pressed', selected);
+          if (selected)
+            nav.scrollTo({
+              left:
+                b.offsetLeft -
+                nav.offsetLeft -
+                (nav.clientWidth - b.offsetWidth) / 2,
+              behavior: reduce ? 'instant' : 'smooth',
+            });
+        });
+        $('h2').innerHTML =
+          year + '<small>' + num + ' из ' + group.length + '</small>';
+        list.replaceChildren();
+        group.forEach(x => {
+          let b = document.createElement('button');
+          b.className = x[1]?'item':'item mini';
+          b.setAttribute('aria-pressed', x === data[i]);
+          b.innerHTML =
+            pic(x[1]||'m'+x[8][1]) + '<span>' + x[2] + (x[3] ? '<small>' + x[3] + (['clip17','clip19'].includes(x[1])?' · 18+':'') + '</small>' : '') + '</span>';
+          b.onclick = () => show(data.indexOf(x));
+          list.append(b);
+        });
+
+const m=data[i][8];
+alt=backupIDs[id];
+if(m)stage.innerHTML='<div class="meme">'+pic('m'+m[1])+'</div>';
+else{
+stage.innerHTML='<button class="poster" aria-label="Смотреть видео">'+pic(id)+'<span class="stamp">'+year+'</span><span class="play"></span></button>';
+stage.firstChild.onclick=()=>play();
+}
+function play(backup=false){
+if(clips[id]){
+ const player=document.createElement('video');player.controls=true;player.playsInline=true;
+ player.title=title;player.poster=stills[id]||source(id)[0];player.src=clips[id][0];
+ stage.replaceChildren(player);player.play().catch(()=>{});return
+}
+const frame=document.createElement('iframe');
+frame.title=title;frame.allow='autoplay; fullscreen; picture-in-picture; encrypted-media';frame.allowFullscreen=true;
+frame.referrerPolicy='strict-origin-when-cross-origin';
+frame.src='https://www.youtube.com/embed/'+(backup?alt[0]:id)+'?autoplay=1&playsinline=1&rel=0&start='+(backup?alt[1]:start)+(end&&!backup?'&end='+end:'');
+stage.replaceChildren(frame)
+}
+        $('#caption').innerHTML =
+          '<div><h3>' +
+          title +
+          '</h3>' +
+          (label || note ? '<div class="sub">' + label + (note ? '<br>' + note : '') + '</div>' : '') +
+          '</div>' +
+          (alt ? '<button id="backup">Запасной плеер</button>' : '');
+        if (alt)
+          $('#backup').onclick = () => {
+            let b = $('#backup'),
+              useAlt = b.textContent === 'Запасной плеер';
+            play(useAlt);
+            b.textContent = useAlt ? 'Основной плеер' : 'Запасной плеер';
+          };
+        $('#prev').disabled = i === 0;
+        $('#next').disabled = i === data.length - 1;
+        $('#count').textContent =
+          String(i + 1).padStart(2, '0') + ' / ' + data.length;
+        if (!reduce)
+          for (let el of [stage, $('#caption'), list])
+            el.animate(
+              [
+                {
+                  opacity: 0.35,
+                  transform: 'translateX(' + direction * 14 + 'px)',
+                },
+                { opacity: 1, transform: 'none' },
+              ],
+              { duration: 320, easing: 'ease-out' }
+            );
+      }
+      $('#prev').onclick = () => show(index - 1);
+      $('#next').onclick = () => show(index + 1);
+      document.addEventListener('keydown', e => {
+        if(e.target.tagName==='VIDEO')return;
+        if (e.altKey || e.ctrlKey || e.metaKey) return;
+        if (['ArrowLeft', 'ArrowRight'].includes(e.key)) {
+          e.preventDefault();
+          show(index + (e.key === 'ArrowRight' ? 1 : -1));
+        }
+      });
+      let touch;
+      document.addEventListener(
+        'touchstart',
+        e => (touch = e.target.closest('nav') ? null : e.touches[0]),
+        { passive: true }
+      );
+      document.addEventListener('touchend', e => {
+        if (!touch) return;
+        let p = e.changedTouches[0],
+          x = p.clientX - touch.clientX;
+        if (
+          Math.abs(x) > 55 &&
+          Math.abs(x) > Math.abs(p.clientY - touch.clientY) * 1.6
+        )
+          show(index + (x < 0 ? 1 : -1));
+        touch = null;
+      });
+      function initial() {
+        let [y, n] = location.hash.slice(1).split('-').map(Number);
+        let selected = data.filter(x => x[0] === y);
+        show(Math.max(0, data.indexOf(selected[n - 1] || selected[0])));
+      }
+      initial();
+      window.onhashchange = initial;
+    </script>
+  </body>
+</html>

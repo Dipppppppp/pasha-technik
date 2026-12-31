@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Выберись из 2022-го</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#fff7ed;background:#120f20;font-family:Arial,sans-serif;overflow:hidden}
+main{width:100%;height:100vh;height:100dvh;position:relative;isolation:isolate;text-align:center;overflow:hidden;background:linear-gradient(#100f23 6%,#2b1d44 58%,#99496a 85%,#211935)}
+canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;z-index:-1}
+header{margin:auto;max-width:980px;display:flex;align-items:center;justify-content:space-between;padding:clamp(16px,4vh,42px) 6%;font:bold clamp(12px,2vw,16px) monospace;letter-spacing:1px;color:#ffd9e7}
+#lights{display:flex;gap:6px}i{height:12px;width:12px;background:#423151;box-shadow:inset 0 0 0 2px #79627d}i.on{background:#ff8cb4;box-shadow:0 0 12px #fb6596}
+h1{font-size:clamp(23px,min(5vw,5vh),54px);margin:0;line-height:1.13}
+#year{width:min(68vw,51vh,540px);display:block;margin:2.4vh auto 4vh;filter:drop-shadow(0 5px #bd4875) drop-shadow(0 6px #130e23)}
+#intro{margin-top:4vh}#msg{padding:0 12px;font-size:clamp(18px,3.2vh,30px);font-weight:bold;text-shadow:0 2px 3px #241731;margin:0}
+#zone{position:absolute;top:48%;bottom:10%;width:min(880px,100%);left:50%;transform:translateX(-50%)}
+button{color:#211326;background:#ff92b9;font:bold 20px Arial;border:3px solid #1b1129;padding:0 14px;height:56px;box-shadow:inset 0 4px #ffc1d6,0 5px #a3426c,0 8px #170e25;border-radius:9px;cursor:pointer;touch-action:manipulation;user-select:none}
+button:active{translate:0 3px}button:focus-visible{outline:3px solid white;outline-offset:6px}
+#yes,#no{position:absolute;top:0;width:min(135px,39vw)}
+#yes{right:calc(50% + 9px);transition:left .12s,top .12s}
+#no{left:calc(50% + 9px);background:#342946;color:white;box-shadow:inset 0 4px #584369,0 5px #221737,0 8px #170e25}
+@media(max-height:550px){#intro{margin:0}header{padding:10px 5%}#year{width:32vh;margin:1vh auto 4vh}#zone{top:52%;bottom:5%}#end img{height:30vh}button{height:44px;font-size:17px}}
+@media(prefers-reduced-motion:reduce){#yes{transition:none}}
+</style>
+<main>
+<canvas aria-hidden="true"></canvas>
+<header><span>31 ДЕК · <time>23:59:55</time></span><div id="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></header>
+<div id="intro"><h1>Выберись из <span aria-label="2022-го"><svg id="year" viewBox="0 0 23 7" aria-hidden="true"></svg></span></h1>
+<p id="msg" aria-live="polite">Хочешь перейти в 2023 год?</p></div>
+<div id="zone"><button id="yes">Да →</button><button id="no">Нет</button></div>
+</main>
+<script>
+const $=s=>document.querySelector(s),yes=$('#yes'),no=$('#no'),zone=$('#zone'),msg=$('#msg');
+let digits=['01110','11011','00011','00110','01100','11000','11111'],zero=['01110','11011','11011','11011','11011','11011','01110'];
+[digits,zero,digits,digits].forEach((a,i)=>a.forEach((row,y)=>[...row].forEach((v,x)=>{if(+v)$('#year').innerHTML+='<rect x="'+(x+6*i)+'" y="'+y+'" width="1.01" height="1.01" fill="'+(y<2?'#fff1f4':'#ff94bc')+'"/>'})));
+const canvas=$('canvas'),ctx=canvas.getContext('2d'),bg=document.createElement('canvas'),c=bg.getContext('2d');
+let W,H,flakes=[],seed=31;
+function rand(){seed=seed*16807%2147483647;return seed/2147483647}
+function city(){
+ seed=31;W=canvas.width=bg.width=Math.round(innerWidth/3);H=canvas.height=bg.height=Math.round(innerHeight/3);
+ function box(x,y,w,h,color){c.fillStyle=color;c.fillRect(Math.floor(x),Math.floor(y),w,h)}
+ for(let i=0;i<W*.45;i++)box(rand()*W,rand()*H*.74,1,1,'#ffdccc88');
+ for(let i=0;i<2;i++)for(let x=-5;x<W;){
+ let w=12+Math.floor(rand()*21),y=Math.floor(H*(.73+i*.1+rand()*.12)),color=i?'#15132b':'#41294e';
+ box(x,y,w,H,color);box(x+3,y-3,6,3,color);box(x,y,w,1,i?'#c793ba':'#89557c');
+ if(rand()>.55){box(x+6,y-9,1,8,color);box(x+4,y-8,5,1,color)}
+ for(let j=x+2;j<x+w-2;j+=5)for(let k=y+3;k<H;k+=6)box(j,k,2,3,rand()>.65?(rand()>.6?'#ff8b89':'#ffce87'):'#ffffff10');
+ x+=w+1}
+ for(let i=0;i<10;i++){let x=i*(W/9),y=H-22-rand()*12;box(x,y,1,36,'#16132a');box(x-3,y,7,2,'#16132a');box(x-2,y+2,5,3,'#ffcb8b')}
+ flakes=Array.from({length:W*.7},()=>[rand()*W,rand()*H,4+12*rand()]);draw(0)
+}
+function draw(t){ctx.clearRect(0,0,W,H);ctx.drawImage(bg,0,0);ctx.fillStyle='#fffbecaa';for(let [x,y,v] of flakes)ctx.fillRect(Math.floor(x+3*Math.sin(t/1400+y)),Math.floor((y+t*v/1000)%H),1,1)}
+function snow(t){draw(t);requestAnimationFrame(snow)}
+city();if(!matchMedia('(prefers-reduced-motion: reduce)').matches)requestAnimationFrame(snow);
+const lines=['Хочешь перейти в 2023 год?','А хрен тебе.','Ты куда так спешишь?','Тебе чё, тут плохо?','Да стой ты, бля!','Да иди уже, заебал.'];
+let n=0,lock=0,spot=0,refused=0;
+const spots=[[.94,.76],[.04,.36],[.8,.02],[.2,.92],[.5,.32]];
+function place(){
+ if(!n)return;
+ let [x,y]=spots[n-1];yes.style.right='auto';yes.style.left=8+x*Math.max(0,zone.clientWidth-yes.offsetWidth-16)+'px';yes.style.top=y*Math.max(0,zone.clientHeight-yes.offsetHeight-10)+'px';
+}
+addEventListener('resize',()=>{city();place()});
+function statusLine(){
+ msg.textContent=lines[n];$('time').textContent=n===5?'00:00:00':'23:59:'+(55+n);
+ document.querySelectorAll('i').forEach((el,i)=>el.classList.toggle('on',i<n));
+}
+function dodge(){
+ if(n>=5||performance.now()<lock)return;
+ lock=performance.now()+320;n++;no.hidden=true;statusLine();yes.textContent=n===5?'В 2023 →':'Да →';place()
+}
+yes.onpointerenter=e=>{if(e.pointerType==='mouse'&&!e.buttons)dodge()};
+yes.onclick=()=>{
+ if(n<5){dodge();return}
+ if(performance.now()<lock)return;
+ parent.postMessage('escape2022',location.origin)
+};
+no.onclick=()=>{msg.textContent=['Ну и сиди тут.','Передумал?','Тогда с Новым 2022-м!'][refused++%3];no.textContent='Нет'};
+</script></html>
